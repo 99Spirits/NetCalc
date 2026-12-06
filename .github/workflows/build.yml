@@ -1,0 +1,56 @@
+name: Build Desktop Apps
+
+on:
+  push:
+    branches: [ main ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+            output: NetCalc-Windows
+          - os: ubuntu-latest
+            platform: linux
+            output: NetCalc-Linux
+          - os: macos-latest
+            platform: darwin
+            output: NetCalc-macOS
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Nativefier
+        run: npm install -g nativefier
+
+      - name: Build App
+        run: |
+          nativefier --name "NetCalc" "./index.html" --platform ${{ matrix.platform }} --output-name "${{ matrix.output }}"
+          
+      - name: Zip the App (Linux/Mac)
+        if: matrix.os != 'windows-latest'
+        run: zip -r ${{ matrix.output }}.zip ${{ matrix.output }}-*
+        
+      - name: Zip the App (Windows)
+        if: matrix.os == 'windows-latest'
+        run: Compress-Archive -Path "${{ matrix.output }}-*" -DestinationPath "${{ matrix.output }}.zip"
+        shell: powershell
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.output }}
+          path: ${{ matrix.output }}.zip

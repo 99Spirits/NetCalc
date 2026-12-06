@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="NetCalc - IPv4, subnetting, VLSM, CIDR, exam, practice and networking reference">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<title>NetCalc | Networking Calculator & Study Lab</title>
+</head>
+<body>
+
+
+<header class="topbar">
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <button class="brand" onclick="showPage('home')" aria-label="NetCalc home">
+    <svg class="brand-mark" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1a2b"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+        <linearGradient id="ln" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+      </defs>
+      <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+      <g stroke="url(#ln)" stroke-width="6" stroke-linecap="round" fill="none"><line x1="96" y1="62" x2="52" y2="132"/><line x1="96" y1="62" x2="140" y2="132"/><line x1="52" y1="132" x2="140" y2="132"/></g>
+      <circle cx="96" cy="62" r="14" fill="#38bdf8"/><circle cx="52" cy="132" r="14" fill="#38bdf8"/><circle cx="140" cy="132" r="14" fill="#38bdf8"/>
+      <circle cx="96" cy="62" r="6" fill="#0b1220"/><circle cx="52" cy="132" r="6" fill="#0b1220"/><circle cx="140" cy="132" r="6" fill="#0b1220"/>
+    </svg>
+    <span>NetCalc</span><small>1.0</small>
+  </button>
+  <div style="flex:1"></div>
+
+  <button id="themeBtn" class="theme-toggle" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true">☀️</span>
+    <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true">🌙</span>
+    <span class="theme-toggle-knob"></span>
+  </button>
+
+  <button class="icon-btn" onclick="showHelp()" aria-label="Help" title="Help (?)">?</button>
+  <button id="installBtn" class="ghost hidden">Install App</button>
+</header>
+
+<div class="layout" id="layout">
+  <div class="drawer-back" id="drawerBack"></div>
+  
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sb-header">
+      <div class="sb-brand">
+        <svg class="sb-logo" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sbbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1a2b"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+            <linearGradient id="sbln" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+          </defs>
+          <rect width="192" height="192" rx="42" fill="url(#sbbg)"/>
+          <g stroke="url(#sbln)" stroke-width="6" stroke-linecap="round" fill="none"><line x1="96" y1="62" x2="52" y2="132"/><line x1="96" y1="62" x2="140" y2="132"/><line x1="52" y1="132" x2="140" y2="132"/></g>
+          <circle cx="96" cy="62" r="14" fill="#38bdf8"/><circle cx="52" cy="132" r="14" fill="#38bdf8"/><circle cx="140" cy="132" r="14" fill="#38bdf8"/>
+          <circle cx="96" cy="62" r="6" fill="#0b1220"/><circle cx="52" cy="132" r="6" fill="#0b1220"/><circle cx="140" cy="132" r="6" fill="#0b1220"/>
+        </svg>
+        <div class="sb-brand-text">
+          <div class="sb-name">NetCalc</div>
+          <div class="sb-ver">v1.0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-search-wrap">
+      <svg class="sb-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="sbSearch" class="sb-search" type="search" placeholder="Search tools…" autocomplete="off" aria-label="Search navigation">
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sidebar-section">Home</div>
+      <button class="nav-item" data-page="home" data-label="Home">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg></span>
+        <span class="label">Home</span>
+      </button>
+
+      <div class="sidebar-section">IPv4 Tools</div>
+      <button class="nav-item" data-page="calculator" data-label="Calculator">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg></span>
+        <span class="label">Calculator</span>
+      </button>
+      <button class="nav-item" data-page="subnet" data-label="Subnet Designer">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="label">Subnet Designer</span>
+      </button>
+      <button class="nav-item" data-page="vlsm" data-label="VLSM Planner">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M12 16v6"/><path d="M4.93 4.93l4.24 4.24"/><path d="M14.83 14.83l4.24 4.24"/><path d="M2 12h6"/><path d="M16 12h6"/><path d="M4.93 19.07l4.24-4.24"/><path d="M14.83 9.17l4.24-4.24"/></svg></span>
+        <span class="label">VLSM Planner</span>
+      </button>
+      <button class="nav-item" data-page="cidr" data-label="CIDR / Supernet">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+        <span class="label">CIDR / Supernet</span>
+      </button>
+      <button class="nav-item" data-page="overlap" data-label="Overlap Checker">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+        <span class="label">Overlap Checker</span>
+      </button>
+      <button class="nav-item" data-page="workspace" data-label="Workspace">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l-4-5 4-5"/><path d="M17 7l4 5-4 5"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span>
+        <span class="label">Workspace</span>
+      </button>
+      
+      <div class="sidebar-section">Advanced Tools</div>
+      <button class="nav-item" data-page="wildcard" data-label="Wildcard Mask">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <span class="label">Wildcard Mask</span>
+      </button>
+      <button class="nav-item" data-page="ipv6" data-label="IPv6 Subnetter">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span class="label">IPv6 Subnetter</span>
+      </button>
+
+      <div class="sidebar-section">Training</div>
+      <button class="nav-item" data-page="speed" data-label="Speed Run">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span class="label">Speed Run</span>
+      </button>
+      <button class="nav-item" data-page="practice" data-label="Practice">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span class="label">Practice</span>
+      </button>
+      <button class="nav-item" data-page="exam" data-label="Exam Mode">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="label">Exam Mode</span>
+      </button>
+
+      <div class="sidebar-section">Study</div>
+      <button class="nav-item" data-page="mastery" data-label="Mastery">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg></span>
+        <span class="label">Mastery</span>
+      </button>
+      <button class="nav-item" onclick="showCheatSheet()" data-label="Cheat Sheet">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <span class="label">Cheat Sheet</span>
+      </button>
+      <button class="nav-item" data-page="reference" data-label="Reference">
+        <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <span class="label">Reference</span>
+      </button>
+    </nav>
+
+    <div class="sb-footer">
+      <button class="sb-footer-btn" onclick="showHelp()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Help & Shortcuts</span>
+      </button>
+      <div class="sb-credit">Built by <b>99Labs</b></div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <main id="main">
+      
+      <!-- HOME -->
+      <section id="home" class="page active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow" style="font-size:1.1rem;letter-spacing:.12em">NETWORKING STUDY LAB</p>
+            <p class="lead" style="font-size:1.15rem;margin-bottom:32px;">A complete offline-friendly toolkit for IPv4 addressing, subnetting, VLSM, CIDR and networking practice.</p>
+            <div class="actions">
+              <button class="secondary" onclick="showPage('calculator')">Open Calculator</button>
+              <button class="secondary" onclick="showPage('practice')">Start Practice</button>
+              <button class="secondary" onclick="showPage('exam')">Take Exam</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-stat"><strong id="bestScoreHome">—</strong><span>Best Exam Accuracy</span></div>
+            <div class="hero-stat"><strong>1000+</strong><span>Generated Questions</span></div>
+            <div class="hero-stat"><strong>60s</strong><span>Speed Drill</span></div>
+            <div class="hero-stat"><strong>1.0</strong><span>Release</span></div>
+          </div>
+        </div>
+
+        <div class="grid cards">
+          <article class="card clickable" onclick="showPage('calculator')" tabindex="0">
+            <span class="icon">🧮</span>
+            <h3>IPv4 Calculator</h3>
+            <p>Full breakdown plus interactive binary editor.</p>
+          </article>
+          <article class="card clickable" onclick="showPage('practice')" tabindex="0">
+            <span class="icon">📚</span>
+            <h3>Practice Mode</h3>
+            <p>Train by topic. 1000+ unique questions that adapt to you.</p>
+          </article>
+          <article class="card clickable" onclick="showPage('speed')" tabindex="0">
+            <span class="icon">⚡</span>
+            <h3>Speed Run</h3>
+            <p>60 seconds. Build muscle memory for subnetting.</p>
+          </article>
+        </div>
+
+        <div class="card" style="margin-top:18px">
+          <h3>Your Progress</h3>
+          <div class="progress-dash">
+            <div class="metric"><small>Questions Answered</small><strong id="histTotal">0</strong></div>
+            <div class="metric"><small>Overall Accuracy</small><strong id="histAcc">—</strong></div>
+            <div class="metric"><small>Best Quiz</small><strong id="histBest">—</strong></div>
+            <div class="metric"><small>Current Streak</small><strong id="histStreak">0 days</strong></div>
+          </div>
+          <h4 style="margin:24px 0 10px">Recent Activity</h4>
+          <ul class="history-list" id="historyList">
+            <li class="muted">No calculations yet. Try the calculator above!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CALCULATOR -->
+      <section id="calculator" class="page">
+        <div class="page-head"><div><p class="eyebrow">CORE TOOL</p><h2>IPv4 Calculator</h2><p>Enter an address and prefix. Accepts CIDR, dotted mask, or classful default.</p></div></div>
+        <div class="tool-layout">
+          <div class="card form-card">
+            <label for="calcInput">IPv4 / CIDR / Mask</label>
+            <input id="calcInput" value="192.168.1.75/26" autocomplete="off" spellcheck="false">
+            <button class="primary full" onclick="runCalculator()">Calculate</button>
+            <div id="calcError" class="error" role="alert"></div>
+          </div>
+          <div id="calcResults" class="results-grid" aria-live="polite"></div>
+        </div>
+        <div id="calcBinary" class="card hidden"></div>
+      </section>
+
+      <!-- WILDCARD MASK -->
+      <section id="wildcard" class="page">
+        <div class="page-head"><div><p class="eyebrow">ACL & OSPF TOOL</p><h2>Wildcard Mask Calculator</h2><p>Wildcard masks are the inverse of subnet masks. Used in Cisco ACLs and OSPF.</p></div></div>
+        <div class="card form-grid">
+          <label for="wcInput">Subnet Mask (or CIDR)</label>
+          <input id="wcInput" value="255.255.255.192">
+          <button class="primary" onclick="runWildcard()">Invert to Wildcard</button>
+        </div>
+        <div id="wcError" class="error" role="alert"></div>
+        <div id="wcResult" style="margin-top:20px"></div>
+      </section>
+
+      <!-- IPv6 SUBNETTER -->
+      <section id="ipv6" class="page">
+        <div class="page-head"><div><p class="eyebrow">NEXT GEN</p><h2>IPv6 Subnetter</h2><p>IPv6 uses hexadecimal. The math is the same, but the numbers are massive.</p></div></div>
+        <div class="card form-grid">
+          <label for="v6Input">IPv6 Network / Prefix</label>
+          <input id="v6Input" value="2001:db8::/32">
+          <button class="primary" onclick="runIPv6()">Analyze</button>
+        </div>
+        <div id="v6Error" class="error" role="alert"></div>
+        <div id="v6Result" class="results-grid" style="margin-top:20px"></div>
+      </section>
+
+      <!-- SPEED -->
+      <section id="speed" class="page">
+        <div id="speedSetup">
+          <div class="page-head"><div><p class="eyebrow">60-SECOND DRILL</p><h2>Speed Run</h2><p>Build muscle memory. Solve as many as you can before the timer runs out.</p></div></div>
+          <div class="card" style="text-align:center;padding:40px">
+            <h3>Ready?</h3>
+            <p style="color:#526176;margin-bottom:24px">You will be asked for Network, Broadcast, or First Usable of random IPs.</p>
+            <button class="secondary" style="font-size:1.2rem;padding:16px 32px" onclick="startSpeedRun()">Start 60s Timer</button>
+          </div>
+        </div>
+        <div id="speedGame" class="hidden"></div>
+      </section>
+
+      <!-- SUBNET -->
+      <section id="subnet" class="page">
+        <div class="page-head"><div><p class="eyebrow">EQUAL SUBNETTING</p><h2>Subnet Designer</h2></div></div>
+        <div class="card form-grid">
+          <label for="subnetParent">Parent Network</label><input id="subnetParent" value="192.168.1.0/24">
+          <label for="subnetPrefix">New Prefix</label><input id="subnetPrefix" type="number" min="0" max="32" value="26">
+          <button class="primary" onclick="runSubnet()">Generate Subnets</button>
+        </div>
+        <div id="subnetError" class="error" role="alert"></div>
+        <div id="subnetSummary"></div>
+        <div class="table-wrap"><table id="subnetTable"></table></div>
+      </section>
+
+      <!-- VLSM -->
+      <section id="vlsm" class="page">
+        <div class="page-head"><div><p class="eyebrow">VARIABLE LENGTH</p><h2>VLSM Planner</h2></div></div>
+        <div class="card">
+          <div class="form-grid">
+            <label for="vlsmParent">Parent Network</label><input id="vlsmParent" value="192.168.10.0/24">
+            <label for="vlsmReq">Host Requirements (one per line)</label>
+            <textarea id="vlsmReq" rows="6">100
+50
+25
+10
+5</textarea>
+          </div>
+          <button class="primary" onclick="runVLSM()">Allocate VLSM</button>
+          <div id="vlsmError" class="error" role="alert"></div>
+        </div>
+        <div id="vlsmSummary"></div>
+        <div class="table-wrap"><table id="vlsmTable"></table></div>
+      </section>
+
+      <!-- CIDR -->
+      <section id="cidr" class="page">
+        <div class="page-head"><div><p class="eyebrow">ROUTE AGGREGATION</p><h2>CIDR / Supernetting</h2></div></div>
+        <div class="card">
+          <label for="cidrInputs">Networks (one per line)</label>
+          <textarea id="cidrInputs" rows="6">192.168.0.0/24
+192.168.1.0/24
+192.168.2.0/24
+192.168.3.0/24</textarea>
+          <button class="primary" onclick="runCIDR()">Summarize</button>
+          <div id="cidrError" class="error" role="alert"></div>
+        </div>
+        <div id="cidrResult"></div>
+      </section>
+
+      <!-- OVERLAP -->
+      <section id="overlap" class="page">
+        <div class="page-head"><div><p class="eyebrow">DUPLICATE CHECK</p><h2>Overlap Checker</h2><p>Do two networks overlap?</p></div></div>
+        <div class="card form-grid">
+          <label for="overlapA">Network A</label><input id="overlapA" value="192.168.1.0/24">
+          <label for="overlapB">Network B</label><input id="overlapB" value="192.168.1.128/25">
+          <button class="primary" onclick="runOverlap()">Check</button>
+        </div>
+        <div id="overlapError" class="error" role="alert"></div>
+        <div id="overlapResult"></div>
+      </section>
+
+      <!-- WORKSPACE -->
+      <section id="workspace" class="page">
+        <div class="page-head"><div><p class="eyebrow">COMPARE IPS</p><h2>Workspace</h2><p>Type up to 3 IPs. See if they share a subnet.</p></div></div>
+        <div class="card form-grid">
+          <label for="wsA">IP #1</label><input id="wsA" value="192.168.1.10/24">
+          <label for="wsB">IP #2</label><input id="wsB" value="192.168.1.200/24">
+          <label for="wsC">IP #3</label><input id="wsC" value="192.168.2.10/24">
+          <button class="primary" onclick="runWorkspace()">Compare</button>
+        </div>
+        <div id="wsError" class="error" role="alert"></div>
+        <div id="wsResult"></div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section id="practice" class="page">
+        <div id="practiceSetup">
+          <div class="page-head"><div><p class="eyebrow">LEARNING LAB</p><h2>Practice</h2></div></div>
+          <div class="card form-grid">
+            <label for="practiceTopic">Topic</label>
+            <select id="practiceTopic">
+              <option value="all">All</option>
+              <option value="ipv4">IPv4</option>
+              <option value="cidr">CIDR</option>
+              <option value="subnet">Subnetting</option>
+              <option value="vlsm">VLSM</option>
+              <option value="binary">Binary</option>
+              <option value="ipv6">IPv6</option>
+              <option value="routing">Routing</option>
+              <option value="trouble">Troubleshooting</option>
+            </select>
+            <label for="practiceCount">Questions</label>
+            <select id="practiceCount"><option>10</option><option>20</option><option>50</option><option value="unlimited">Unlimited</option></select>
+            <button class="primary" onclick="startPractice()">Start Practice</button>
+          </div>
+        </div>
+        <div id="practiceGame" class="hidden"></div>
+      </section>
+
+      <!-- EXAM -->
+      <section id="exam" class="page">
+        <div id="examSetup">
+          <div class="page-head"><div><p class="eyebrow">EXAM SIMULATION</p><h2>Exam Mode</h2><p>Question grid, flagging, timed. Score /1000.</p></div></div>
+          <div class="card form-grid">
+            <label for="examCount">Questions</label>
+            <select id="examCount"><option>20</option><option>40</option><option>60</option></select>
+            <label for="examTime">Time</label>
+            <select id="examTime"><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select>
+            <button class="primary" onclick="startExam()">Start Exam</button>
+          </div>
+        </div>
+        <div id="examGame" class="hidden"></div>
+      </section>
+
+      <!-- MASTERY DASHBOARD -->
+      <section id="mastery" class="page">
+        <div class="page-head"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Mastery Dashboard</h2><p>Per-topic progress, weak areas, achievements.</p></div></div>
+        <div id="masteryContent"></div>
+      </section>
+
+      <!-- REFERENCE -->
+      <section id="reference" class="page">
+        <div class="page-head"><div><p class="eyebrow">NETWORKING HANDBOOK</p><h2>Reference Book</h2></div></div>
+        <div class="reference-layout">
+          <aside class="card ref-nav" id="refNav"></aside>
+          <article class="card reference-content" id="refContent"></article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-bottom-nav">
+  <button class="mbn-item" data-page="home" onclick="showPage('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="mbn-item" data-page="calculator" onclick="showPage('calculator')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+    <span>Calc</span>
+  </button>
+  <button class="mbn-item" data-page="practice" onclick="showPage('practice')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span>Practice</span>
+  </button>
+  <button class="mbn-item" data-page="exam" onclick="showPage('exam')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <span>Exam</span>
+  </button>
+</nav>
+
+<button class="fab" onclick="showCheatSheet()" title="Cheat Sheet (Shift+C)" aria-label="Open Cheat Sheet">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+</button>
+
+<footer class="footer">
+  <div><strong>NetCalc</strong><span>IPv4 • Subnetting • VLSM • CIDR • Exam • Practice</span></div>
+  <div class="built">Built by <b>99Labs</b></div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/ipv4.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/subnet.js"></script>
+<script src="js/bank.js"></script>
+<script src="js/render.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/overlap.js"></script>
+<script src="js/workspace.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/mastery.js"></script>
+<script src="js/app.js"></script>
+<script>
+(function(){
+  function ready(fn){ if(document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  ready(function(){
+    var sidebar = document.getElementById("sidebar");
+    var toggle = document.getElementById("sidebarToggle");
+    var back = document.getElementById("drawerBack");
+    var search = document.getElementById("sbSearch");
+    
+    function closeDrawer(){ sidebar.classList.remove("open"); back.classList.remove("show"); toggle.setAttribute("aria-expanded","false"); }
+    function openDrawer(){ sidebar.classList.add("open"); back.classList.add("show"); toggle.setAttribute("aria-expanded","true"); }
+    
+    toggle.addEventListener("click", function(){
+      sidebar.classList.contains("open") ? closeDrawer() : openDrawer();
+    });
+    
+    back.addEventListener("click", closeDrawer);
+    
+    // Handle Sidebar clicks
+    var items = document.querySelectorAll(".sidebar .nav-item");
+    items.forEach(function(b){
+      b.addEventListener("click", function(e){
+        // Ignore if it's the cheat sheet button (handled inline)
+        if(b.getAttribute("onclick")) return;
+
+        items.forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        
+        document.querySelectorAll(".mbn-item").forEach(function(x){
+          x.classList.toggle("active", x.dataset.page === b.dataset.page);
+        });
+
+        if(typeof window.showPage === "function" && b.dataset.page) window.showPage(b.dataset.page);
+        closeDrawer();
+      });
+    });
+    var homeItem = document.querySelector('.nav-item[data-page="home"]');
+    if(homeItem) homeItem.classList.add("active");
+
+    if(search){
+      search.addEventListener("input", function(){
+        var q = search.value.trim().toLowerCase();
+        document.querySelectorAll(".sidebar-section").forEach(function(s){ s.style.display = q ? "none" : ""; });
+        items.forEach(function(b){
+          var match = !q || (b.dataset.label && b.dataset.label.toLowerCase().indexOf(q) !== -1);
+          b.style.display = match ? "" : "none";
+        });
+      });
+    }
+
+    window.addEventListener("keydown", function(e){
+      if(e.key === "Escape") closeDrawer();
+    });
+    window.addEventListener("keydown", function(e){
+      if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if(e.ctrlKey || e.metaKey || e.altKey) return;
+      if(e.key === "/"){
+        e.preventDefault();
+        if(search){ search.focus(); openDrawer(); }
+        return;
+      }
+      if(e.shiftKey && e.key.toLowerCase() === "c"){
+        e.preventDefault();
+        if(typeof showCheatSheet === "function") showCheatSheet();
+        return;
+      }
+      var map = {h:"home",s:"subnet",v:"vlsm",c:"cidr",o:"overlap",w:"workspace",p:"practice",e:"exam",m:"mastery",r:"reference"};
+      var key = e.key.toLowerCase();
+      if(map[key]){
+        e.preventDefault();
+        var target = document.querySelector('.nav-item[data-page="' + map[key] + '"]');
+        if(target) target.click();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

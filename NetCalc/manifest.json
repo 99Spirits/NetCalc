@@ -1,0 +1,16 @@
+{
+  "name": "NetCalc V1 - Networking Study Lab",
+  "short_name": "NetCalc",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7fb",
+  "theme_color": "#0b1220",
+  "description": "IPv4 calculator, subnetting, VLSM, CIDR, overlap checker, exam, practice and reference.",
+  "categories": ["education", "utilities"],
+  "lang": "en",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

@@ -3,8 +3,6 @@ name: Build Desktop Apps
 on:
   push:
     branches: [ main ]
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 jobs:
@@ -37,13 +35,12 @@ jobs:
         run: npm install -g nativefier
 
       - name: Build App
-        run: |
-          nativefier --name "NetCalc" "./index.html" --platform ${{ matrix.platform }} --output-name "${{ matrix.output }}" --no-icon
-          
+        run: nativefier --name "NetCalc" "./index.html" --platform ${{ matrix.platform }} --output-name "${{ matrix.output }}" --no-icon
+
       - name: Zip the App (Linux/Mac)
         if: matrix.os != 'windows-latest'
         run: zip -r ${{ matrix.output }}.zip ${{ matrix.output }}-*
-        
+
       - name: Zip the App (Windows)
         if: matrix.os == 'windows-latest'
         run: Compress-Archive -Path "${{ matrix.output }}-*" -DestinationPath "${{ matrix.output }}.zip"

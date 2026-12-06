@@ -37,8 +37,8 @@ jobs:
       - name: Build App
         run: nativefier --name "NetCalc" "./index.html" --platform ${{ matrix.platform }} --output-name "${{ matrix.output }}" --no-icon
 
-      - name: Upload Artifact
+      - name: Upload Entire Workspace
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.output }}
-          path: ${{ matrix.output }}-*
+          path: .

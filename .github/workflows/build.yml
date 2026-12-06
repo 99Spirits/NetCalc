@@ -37,17 +37,8 @@ jobs:
       - name: Build App
         run: nativefier --name "NetCalc" "./index.html" --platform ${{ matrix.platform }} --output-name "${{ matrix.output }}" --no-icon
 
-      - name: Zip the App (Mac/Linux)
-        if: matrix.os != 'windows-latest'
-        run: zip -r ${{ matrix.output }}.zip ${{ matrix.output }}-*
-
-      - name: Zip the App (Windows)
-        if: matrix.os == 'windows-latest'
-        run: Compress-Archive -Path "${{ matrix.output }}-*" -DestinationPath "${{ matrix.output }}.zip"
-        shell: powershell
-
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.output }}
-          path: ${{ matrix.output }}.zip
+          path: ${{ matrix.output }}-*

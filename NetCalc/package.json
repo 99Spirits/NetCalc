@@ -1,0 +1,61 @@
+{
+  "name": "netcalc-99labs",
+  "version": "1.0.0",
+  "description": "Offline-friendly networking calculator and study lab by 99Labs",
+  "author": "99Labs",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/core-tests.js && node --check js/app.js && node --check js/ipv4.js && node --check js/subnet.js && node --check js/exam.js && node --check js/mastery.js && node --check js/bank.js && node --check js/validation.js && node --check js/overlap.js && node --check js/render.js && node --check js/storage.js && node --check js/workspace.js && node --check js/learning.js && node --check electron/main.js",
+    "dist:win": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage deb --x64",
+    "dist:mac": "electron-builder --mac dmg --x64 --arm64"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "org.99labs.netcalc",
+    "productName": "NetCalc",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "icons"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "icons/**/*",
+      "manifest.json",
+      "service-worker.js",
+      "package.json"
+    ],
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "icon": "icons/icon.ico",
+      "target": ["nsis"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NetCalc"
+    },
+    "linux": {
+      "icon": "icons/icon-512.png",
+      "category": "Education",
+      "target": ["AppImage", "deb"]
+    },
+    "mac": {
+      "icon": "icons/icon.icns",
+      "category": "public.app-category.education",
+      "target": ["dmg"]
+    }
+  }
+}

@@ -1,16 +1,37 @@
 {
-  "name": "NetCalc V1 - Networking Study Lab",
-  "short_name": "NetCalc",
+  "id": "./",
+  "name": "NetCalc 99Labs - Networking Student Learning Lab",
+  "short_name": "NetCalc 99Labs",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#f4f7fb",
   "theme_color": "#0b1220",
-  "description": "IPv4 calculator, subnetting, VLSM, CIDR, overlap checker, exam, practice and reference.",
-  "categories": ["education", "utilities"],
+  "description": "Learn IPv4 addressing, binary, FLSM, VLSM, subnetting and number conversions.",
+  "categories": [
+    "education",
+    "utilities"
+  ],
   "lang": "en",
   "icons": [
-    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

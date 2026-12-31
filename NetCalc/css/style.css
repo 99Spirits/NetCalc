@@ -237,11 +237,11 @@ body.dark .cheat-table th{background:#16243a;color:#b9c7da}
 body.dark .modal .formula{background:#0f1a2b;color:#8ea5c5;border-color:#24344e}
 
 /* Reference Book */
-.reference-layout{display:grid;grid-template-columns:250px 1fr;gap:18px}
-.ref-nav{height:max-content;position:sticky;top:85px}
+.reference-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch;height:calc(100dvh - 190px);min-height:360px;max-height:900px;overflow:hidden}
+.ref-nav{position:relative;top:auto;align-self:stretch;height:100%;max-height:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:5;-webkit-overflow-scrolling:touch}
 .ref-nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:8px;cursor:pointer;color:#45546a;font:inherit;font-size:.88rem}
 .ref-nav button:hover,.ref-nav button.active{background:#e8f6fb;color:#08739d;font-weight:800}
-.reference-content h3{font-size:1.55rem;margin-top:0}
+.reference-content{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.reference-content h3{font-size:1.55rem;margin-top:0}
 .reference-content h4{margin:26px 0 8px;font-size:1.05rem;color:#0b1220}
 .reference-content ul,.reference-content ol{margin:8px 0 14px;padding-left:24px}
 .reference-content li{margin:4px 0;line-height:1.6}
@@ -284,8 +284,9 @@ body.dark .fab:hover{background:#38bdf8;box-shadow:0 14px 30px rgba(56,189,248,.
   .hero{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr 1fr}
   .results-grid{grid-template-columns:repeat(2,1fr)}
-  .reference-layout{grid-template-columns:1fr}
-  .ref-nav{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
+  .reference-layout{grid-template-columns:1fr;grid-template-rows:minmax(105px,28dvh) minmax(0,1fr);height:calc(100dvh - 170px);min-height:420px;gap:10px}
+  .ref-nav{position:relative;top:auto;height:100%;max-height:none;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;overflow-y:auto}
+  .reference-content{height:100%;min-height:0;overflow-y:auto}
   .progress-dash{grid-template-columns:repeat(2,1fr)}
   .ws-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -301,11 +302,219 @@ body.dark .fab:hover{background:#38bdf8;box-shadow:0 14px 30px rgba(56,189,248,.
   .metric.wide{grid-column:auto}
   .hero h1{font-size:2rem}
   .hero-card{grid-template-columns:1fr 1fr}
-  .ref-nav{grid-template-columns:1fr}
+  .ref-nav{grid-template-columns:1fr;max-height:none;top:auto;min-height:0;overflow-y:auto}
   .exam-grid{grid-template-columns:repeat(4,1fr)}
   .cheat-grid{grid-template-columns:1fr}
 }
-/* Hide skip link completely to prevent accidental display */
-.skip-link {
-  display: none !important;
+/* Accessible skip link */
+.skip-link{position:fixed;left:12px;top:8px;z-index:500;transform:translateY(-160%);background:#38bdf8;color:#07111f;padding:10px 14px;border-radius:9px;font-weight:800;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
+
+/* Mobile and tablet hardening */
+html{ -webkit-text-size-adjust:100%; }
+body{min-width:320px;overflow-x:hidden}
+button,input,select,textarea{font:inherit;max-width:100%}
+input,select,textarea{min-width:0}
+.content,.page,.card,.tool-layout,.results-grid,.reference-content{min-width:0}
+.table-wrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:720px}
+img,svg{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+@media (max-width:680px){
+  .topbar{padding:8px 12px;gap:9px;min-height:56px}
+  .brand{font-size:1rem;gap:7px}
+  .brand-mark{width:27px;height:27px}
+  .topbar .theme-toggle{width:50px;height:28px}
+  .topbar .icon-btn{width:32px;height:32px}
+  .content > .page{padding:16px 12px 32px}
+  .page-head{margin:6px 0 18px}
+  .page-head h2{font-size:1.55rem;line-height:1.2}
+  .lead{font-size:1rem;margin-bottom:18px}
+  .hero{padding:22px 0 18px;gap:16px}
+  .hero-card{padding:15px;gap:9px;border-radius:15px}
+  .hero-stat{padding:12px}
+  .hero-stat .metric strong{font-size:.95rem}
+  .card{padding:16px;border-radius:13px}
+  .form-card{padding:16px}
+  .form-grid{gap:12px}
+  input,select,textarea{font-size:16px!important;min-height:44px}
+  button{min-height:40px;touch-action:manipulation}
+  .primary,.secondary,.ghost{padding:11px 14px}
+  .actions{gap:8px}
+  .actions button{flex:1 1 140px}
+  .summary{gap:9px}
+  .summary .metric{padding:13px}
+  .results-grid{gap:9px}
+  .table-wrap{margin-top:12px;border-radius:10px}
+  th,td{padding:9px 10px;font-size:.82rem;white-space:nowrap}
+  .footer{display:flex;padding:14px 14px 88px;gap:8px;flex-direction:column;margin-top:20px}
+  .footer strong{display:block;margin:0}
+  .footer span{font-size:.75rem}
+  .mobile-bottom-nav{height:calc(62px + env(safe-area-inset-bottom));padding:5px 4px env(safe-area-inset-bottom);box-sizing:content-box}
+  .mbn-item{min-height:52px;font-size:.68rem;padding:5px 0}
+  .fab{width:48px;height:48px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom))}
+  .toast{width:calc(100% - 32px);text-align:center;bottom:calc(84px + env(safe-area-inset-bottom))}
+  .modal-back{padding:10px;align-items:end}
+  .modal{max-height:88dvh;padding:22px 16px;border-radius:16px 16px 10px 10px}
+  .reference-content h3{font-size:1.3rem}
+  .ref-nav button{text-align:left;min-height:42px}
+  .question-card{padding:17px}
+  .question-card h3{font-size:1.08rem}
+}
+@media (max-width:380px){
+  .brand small{display:none}
+  .hero-card{grid-template-columns:1fr 1fr}
+  .exam-grid{grid-template-columns:repeat(3,1fr)}
+  .mobile-bottom-nav .mbn-item svg{width:20px;height:20px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* NetCalc 1.0 learning lab additions */
+.lesson-progress{margin:12px 0 16px;padding:16px 18px}
+.lesson-progress>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lesson-progress span{color:var(--muted,#64748b)}
+.lesson-track{height:9px;background:#dbe5ef;border-radius:99px;overflow:hidden;margin-top:12px}
+.lesson-track span{display:block;height:100%;width:12.5%;background:#0ea5e9;border-radius:99px;transition:width .2s}
+.lesson-content{padding:clamp(18px,3vw,30px);font-size:1rem;line-height:1.75}
+.lesson-content h2{margin-top:0}
+.lesson-content h3{margin-top:0}
+.lesson-example{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.22);border-radius:14px;padding:18px;margin:18px 0}
+.octet-row,.bit-values{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.octet-row span{flex:1;min-width:54px;text-align:center;padding:12px 6px;background:#0b1220;color:#fff;border-radius:9px;font-weight:900;font-size:1.25rem}
+.bit-values span{flex:1;min-width:28px;text-align:center;padding:9px 2px;background:#e2e8f0;color:#172033;border-radius:7px;font-weight:800}
+.active-bits span{background:#0e7490;color:white}
+.network-bar{display:flex;border-radius:9px;overflow:hidden;color:white;font-weight:800;text-align:center}
+.network-bar span:first-child{width:75%;background:#0369a1;padding:12px 5px}
+.network-bar span:last-child{width:25%;background:#b45309;padding:12px 5px}
+.lesson-controls{display:flex;justify-content:space-between;gap:12px;margin:14px 0}
+.lesson-controls button{min-height:46px}
+.lesson-quiz{margin-top:16px;padding:20px}
+.lesson-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lesson-option{background:var(--surface,#fff);color:inherit;border:1px solid var(--border,#dbe5ef);text-align:left;white-space:normal;min-height:48px}
+.lesson-option.correct{background:#dcfce7;color:#166534;border-color:#16a34a}
+.lesson-option.incorrect{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.lesson-option:disabled{opacity:1}
+.lesson-good{border-left:4px solid #16a34a}
+.lesson-review{border-left:4px solid #d97706}
+.lesson-quiz .callout{margin-top:14px}
+#flsmResult .summary,#convertResult .summary{margin-top:18px}
+#flsmResult .card ol,#vlsmSummary ol,#subnetSummary ol{padding-left:22px}
+#flsmResult .card li,#vlsmSummary li,#subnetSummary li{margin:7px 0}
+@media(max-width:640px){
+  .lesson-options{grid-template-columns:1fr}
+  .lesson-progress>div:first-child{display:block}
+  .lesson-progress>div:first-child span{display:block;margin-top:4px}
+  .lesson-content{padding:17px}
+  .lesson-controls{position:sticky;bottom:66px;background:var(--bg,#f4f7fb);padding:8px 0;z-index:4}
+  .lesson-controls button{flex:1;padding:11px 8px;font-size:.9rem}
+  .octet-row{gap:5px}
+  .octet-row span{min-width:0;font-size:1.05rem}
+  .network-bar{font-size:.82rem}
+  #flsmResult .table-wrap,#convertResult .table-wrap{overflow-x:auto}
+}
+
+
+/* NetCalc 1.0 — expanded reference book and cheat book */
+.ref-chapter-meta{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#0b83a5;font-weight:800;margin-bottom:14px}
+.ref-chapter-nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #dce5ef}
+.ref-chapter-nav button:disabled{opacity:.4;cursor:not-allowed}
+.reference-content h3{font-size:1.45rem;line-height:1.3;margin:0 0 16px}
+.reference-content h4{margin:22px 0 9px}
+.reference-content p,.reference-content li{line-height:1.72}
+.reference-content table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+.reference-content th,.reference-content td{padding:10px 12px;border:1px solid #dbe4ee;text-align:left;vertical-align:top}
+.reference-content th{background:#edf4fa;color:#263b53}
+.cheat-modal{width:min(1120px,96vw);max-height:92vh;overflow:auto}
+.cheat-titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.cheat-titlebar h2{margin:2px 0 6px}
+.cheat-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px;padding-bottom:14px;border-bottom:1px solid #dce5ef}
+.cheat-section{margin:22px 0;padding:0 0 20px;border-bottom:1px solid #e2e8f0;break-inside:avoid}
+.cheat-section h3{margin:0 0 10px;font-size:1.1rem;color:#08739d}
+.cheat-section p,.cheat-section li{line-height:1.65}
+.cheat-section .table-wrap{overflow-x:auto}
+.cheat-table{width:100%;border-collapse:collapse;font-size:.84rem;margin:12px 0}
+.cheat-table th,.cheat-table td{padding:8px 10px;border:1px solid #dce5ef;text-align:left;vertical-align:top}
+.cheat-table th{background:#edf4fa;color:#263b53}
+.cheat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cheat-card{border:1px solid #dce5ef;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cheat-card code{font-weight:700;white-space:normal}
+.cheat-footer{text-align:center;font-weight:800;padding:22px 0 8px;color:#08739d}
+@media(max-width:700px){.cheat-grid{grid-template-columns:1fr}.cheat-modal{padding:16px}.cheat-table{font-size:.78rem}.cheat-table th,.cheat-table td{padding:7px}}
+@media print{
+  body>*:not(.cheat-modal-back){display:none!important}
+  .cheat-modal-back{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+  .cheat-modal{width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;border:0!important;padding:0!important}
+  .cheat-actions,.modal-close{display:none!important}
+  .cheat-section{break-inside:avoid}
+  .cheat-table{font-size:9pt}
+}
+
+
+/* 99Labs Reference Book reading-pane isolation fix */
+#referenceBook, .reference-book, .reference-layout {
+  min-height: 0 !important;
+}
+.reference-layout {
+  display: grid !important;
+  grid-template-columns: 250px minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  height: min( calc(100dvh - 190px), 900px ) !important;
+  min-height: 360px !important;
+  max-height: calc(100dvh - 150px) !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+}
+.reference-layout > #refNav,
+.reference-layout > #refContent {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.reference-layout > #refNav {
+  height: 100% !important;
+  overflow-y: auto !important;
+}
+.reference-layout > #refContent {
+  height: 100% !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  touch-action: pan-y !important;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 1000px) {
+  .reference-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: minmax(105px, 28dvh) minmax(0, 1fr) !important;
+    height: calc(100dvh - 170px) !important;
+    min-height: 420px !important;
+    max-height: none !important;
+  }
+  .reference-layout > #refNav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+  }
+  .reference-layout > #refContent {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: scroll !important;
+  }
+}
+@media (max-width: 680px) {
+  .reference-layout {
+    grid-template-rows: minmax(105px, 28dvh) minmax(0, 1fr) !important;
+    height: calc(100dvh - 170px) !important;
+    min-height: 420px !important;
+  }
+  .reference-layout > #refNav {
+    grid-template-columns: 1fr !important;
+  }
 }

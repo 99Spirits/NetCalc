@@ -1,0 +1,3 @@
+NetCalc 1.0.0
+Built by 99Labs
+Release status: desktop packaging prepared; platform builds pending GitHub Actions verification.

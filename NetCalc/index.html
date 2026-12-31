@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<meta name="description" content="NetCalc - IPv4, subnetting, VLSM, CIDR, exam, practice and networking reference">
+<meta name="description" content="NetCalc 1.0 - IPv4, subnetting, FLSM, VLSM, CIDR, exams and networking study lab">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
-<title>NetCalc | Networking Calculator & Study Lab</title>
+<title>NetCalc 1.0 | 99Labs Networking Study Lab</title>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to content</a>
 
 
 <header class="topbar">
@@ -28,7 +31,7 @@
       <circle cx="96" cy="62" r="14" fill="#38bdf8"/><circle cx="52" cy="132" r="14" fill="#38bdf8"/><circle cx="140" cy="132" r="14" fill="#38bdf8"/>
       <circle cx="96" cy="62" r="6" fill="#0b1220"/><circle cx="52" cy="132" r="6" fill="#0b1220"/><circle cx="140" cy="132" r="6" fill="#0b1220"/>
     </svg>
-    <span>NetCalc</span><small>1.0</small>
+    <span>NetCalc</span><small>v1.0</small>
   </button>
   <div style="flex:1"></div>
 
@@ -60,7 +63,7 @@
         </svg>
         <div class="sb-brand-text">
           <div class="sb-name">NetCalc</div>
-          <div class="sb-ver">v1.0</div>
+          <div class="sb-ver">VERSION 1.0</div>
         </div>
       </div>
     </div>
@@ -103,6 +106,17 @@
         <span class="label">Workspace</span>
       </button>
       
+      
+      <button class="nav-item" data-page="flsm" data-label="FLSM Equal Subnets">
+        <span class="emoji">🧩</span><span class="label">FLSM Equal Subnets</span>
+      </button>
+      <button class="nav-item" data-page="ipconvert" data-label="IP Converter">
+        <span class="emoji">🔢</span><span class="label">IP Number Converter</span>
+      </button>
+      <button class="nav-item" data-page="learn" data-label="Learn Subnetting">
+        <span class="emoji">🎓</span><span class="label">Learn Subnetting</span>
+      </button>
+
       <div class="sidebar-section">Advanced Tools</div>
       <button class="nav-item" data-page="wildcard" data-label="Wildcard Mask">
         <span class="emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
@@ -174,7 +188,18 @@
           </div>
         </div>
 
-        <div class="grid cards">
+        
+        <div class="card" style="margin:18px 0">
+          <p class="eyebrow">NETCALC VERSION 1.0</p>
+          <h2>Don't just calculate. Understand the network.</h2>
+          <p>Start with the guided subnetting lessons, practise the bit-by-bit method, then use FLSM, VLSM and the IP converter to check your understanding.</p>
+          <div class="actions">
+            <button class="primary" onclick="showPage('learn')">Start learning subnetting</button>
+            <button class="secondary" onclick="showPage('flsm')">Try FLSM</button>
+            <button class="secondary" onclick="showPage('ipconvert')">Convert an IP</button>
+          </div>
+        </div>
+<div class="grid cards">
           <article class="card clickable" onclick="showPage('calculator')" tabindex="0">
             <span class="icon">🧮</span>
             <h3>IPv4 Calculator</h3>
@@ -261,7 +286,8 @@
 
       <!-- SUBNET -->
       <section id="subnet" class="page">
-        <div class="page-head"><div><p class="eyebrow">EQUAL SUBNETTING</p><h2>Subnet Designer</h2></div></div>
+        <div class="page-head"><div><p class="eyebrow">EQUAL SUBNETTING</p><h2>Subnet Designer</h2><p>Use this after the FLSM lesson. The new prefix tells the calculator how many bits are borrowed.</p></div></div>
+        <div class="callout"><b>New to subnetting?</b> Start with <a href="#" onclick="showPage('learn');return false">Learn Subnetting</a>. It explains network bits, host bits, masks, block size and address ranges using worked examples.</div>
         <div class="card form-grid">
           <label for="subnetParent">Parent Network</label><input id="subnetParent" value="192.168.1.0/24">
           <label for="subnetPrefix">New Prefix</label><input id="subnetPrefix" type="number" min="0" max="32" value="26">
@@ -274,7 +300,8 @@
 
       <!-- VLSM -->
       <section id="vlsm" class="page">
-        <div class="page-head"><div><p class="eyebrow">VARIABLE LENGTH</p><h2>VLSM Planner</h2></div></div>
+        <div class="page-head"><div><p class="eyebrow">VARIABLE LENGTH</p><h2>VLSM Planner</h2><p>Give each department a subnet sized for its own host requirement.</p></div></div>
+        <div class="callout"><b>Remember:</b> VLSM is different from FLSM. FLSM gives every subnet the same size. VLSM gives each subnet a different size based on the number of hosts it needs. Read the <a href="#" onclick="showPage('learn');return false">guided lesson</a> first if this feels confusing.</div>
         <div class="card">
           <div class="form-grid">
             <label for="vlsmParent">Parent Network</label><input id="vlsmParent" value="192.168.10.0/24">
@@ -290,6 +317,63 @@
         </div>
         <div id="vlsmSummary"></div>
         <div class="table-wrap"><table id="vlsmTable"></table></div>
+      </section>
+
+
+      <!-- FLSM LEARNING CALCULATOR -->
+      <section id="flsm" class="page">
+        <div class="page-head"><div><p class="eyebrow">FIXED LENGTH SUBNET MASKING</p><h2>FLSM - Equal-Size Subnets</h2>
+          <p>Tell NetCalc how many equal subnets you need. It calculates the borrowed bits, new prefix, mask, block size and every subnet.</p></div></div>
+        <div class="card">
+          <div class="form-grid">
+            <label for="flsmParent">Parent network (CIDR)<input id="flsmParent" value="192.168.1.0/24" spellcheck="false"></label>
+            <label for="flsmCount">Number of equal subnets<input id="flsmCount" type="number" min="1" max="4096" value="4"></label>
+          </div>
+          <button class="primary" onclick="runFLSM()">Calculate equal subnets</button>
+          <div id="flsmError" class="error" role="alert"></div>
+        </div>
+        <div id="flsmResult"></div>
+        <div class="callout"><b>FLSM in simple words:</b> Imagine dividing one big classroom into equal-sized smaller classrooms. Every subnet gets the same number of IP addresses, even if some departments do not need all of them.</div>
+      </section>
+
+      <!-- IP CONVERSION WORKBENCH -->
+      <section id="ipconvert" class="page">
+        <div class="page-head"><div><p class="eyebrow">NUMBER SYSTEMS</p><h2>IP Address Converter</h2>
+          <p>See the same IPv4 address in decimal, binary and hexadecimal. Understand how the four octets make one 32-bit number.</p></div></div>
+        <div class="card">
+          <label for="convertIP">IPv4 address<input id="convertIP" value="192.168.1.10" spellcheck="false" inputmode="decimal"></label>
+          <button class="primary" onclick="convertIPv4()">Convert address</button>
+          <div id="convertError" class="error" role="alert"></div>
+        </div>
+        <div id="convertResult"></div>
+        <div class="card" style="margin-top:16px">
+          <h3>Convert one octet yourself</h3>
+          <p>An octet is 8 bits. The place values are 128, 64, 32, 16, 8, 4, 2 and 1.</p>
+          <label for="octetInput">Decimal octet (0-255)<input id="octetInput" type="number" min="0" max="255" value="192"></label>
+          <button class="secondary" onclick="convertOctet()">Show octet conversion</button>
+          <div id="octetResult" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- GUIDED SUBNETTING COURSE -->
+      <section id="learn" class="page">
+        <div class="page-head"><div><p class="eyebrow">START FROM ZERO</p><h2>Learn IP Addressing & Subnetting</h2>
+          <p>A guided course written for students. Read one lesson, follow the worked example, then answer the check question.</p></div></div>
+        <div class="card lesson-progress">
+          <div><b id="lessonCounter">Lesson 1 of 8</b><span id="lessonTitleSmall">What is an IP address?</span></div>
+          <div class="lesson-track"><span id="lessonProgressBar"></span></div>
+        </div>
+        <article id="lessonContent" class="card lesson-content"></article>
+        <div class="lesson-controls">
+          <button class="secondary" id="lessonPrev" onclick="moveLesson(-1)">Previous lesson</button>
+          <button class="primary" id="lessonNext" onclick="moveLesson(1)">Next lesson</button>
+        </div>
+        <div class="card lesson-quiz" id="lessonQuiz">
+          <h3>Quick understanding check</h3>
+          <p id="lessonQuestion"></p>
+          <div id="lessonOptions" class="lesson-options"></div>
+          <div id="lessonFeedback" aria-live="polite"></div>
+        </div>
       </section>
 
       <!-- CIDR -->
@@ -380,7 +464,7 @@
 
       <!-- REFERENCE -->
       <section id="reference" class="page">
-        <div class="page-head"><div><p class="eyebrow">NETWORKING HANDBOOK</p><h2>Reference Book</h2></div></div>
+        <div class="page-head"><div><p class="eyebrow">NETWORKING HANDBOOK · 27 CHAPTERS + STUDY GUIDE</p><h2>Reference Book</h2><p>Understand the concepts, work through examples and practise safely.</p></div><button class="secondary" onclick="printReferenceBook()">Print full book</button></div>
         <div class="reference-layout">
           <aside class="card ref-nav" id="refNav"></aside>
           <article class="card reference-content" id="refContent"></article>
@@ -432,6 +516,7 @@
 <script src="js/workspace.js"></script>
 <script src="js/exam.js"></script>
 <script src="js/mastery.js"></script>
+<script src="js/learning.js"></script>
 <script src="js/app.js"></script>
 <script>
 (function(){

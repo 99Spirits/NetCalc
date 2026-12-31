@@ -2,7 +2,11 @@
   "name": "netcalc-99labs",
   "version": "1.0.0",
   "description": "Offline-friendly networking calculator and study lab by 99Labs",
-  "author": "99Labs",
+  "homepage": "https://github.com/99Spirits/NetCalc",
+  "author": {
+    "name": "99Labs",
+    "email": "kwahkublessco@gmail.com"
+  },
   "license": "UNLICENSED",
   "private": true,
   "main": "electron/main.js",
@@ -50,6 +54,7 @@
     "linux": {
       "icon": "icons/icon-512.png",
       "category": "Education",
+      "maintainer": "99Labs <kwahkublessco@gmail.com>",
       "target": ["AppImage", "deb"]
     },
     "mac": {

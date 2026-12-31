@@ -1,5 +1,5 @@
 /* NetCalc offline application cache — Built by 99Labs */
-const CACHE_NAME = readingpane4"netcalc-99labs-v1-0-library5";
+const CACHE_NAME = "netcalc-99labs-v1-0-library5";
 const APP_SHELL = [
   "./", "./index.html", "./manifest.json", "./css/style.css",
   "./js/ipv4.js", "./js/storage.js", "./js/subnet.js", "./js/bank.js",

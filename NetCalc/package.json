@@ -12,7 +12,7 @@
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node tests/core-tests.js && node --check js/app.js && node --check js/ipv4.js && node --check js/subnet.js && node --check js/exam.js && node --check js/mastery.js && node --check js/bank.js && node --check js/validation.js && node --check js/overlap.js && node --check js/render.js && node --check js/storage.js && node --check js/workspace.js && node --check js/learning.js && node --check electron/main.js",
+    "test": "node tests/core-tests.js && node --check js/app.js && node --check js/ipv4.js && node --check js/subnet.js && node --check js/exam.js && node --check js/mastery.js && node --check js/bank.js && node --check js/validation.js && node --check js/overlap.js && node --check js/render.js && node --check js/storage.js && node --check js/workspace.js && node --check js/learning.js && node --check electron/main.js && node --check service-worker.js",
     "dist:win": "electron-builder --win nsis --x64",
     "dist:linux": "electron-builder --linux AppImage deb --x64",
     "dist:mac": "electron-builder --mac dmg --x64 --arm64"
@@ -42,7 +42,9 @@
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "win": {
       "icon": "icons/icon.ico",
-      "target": ["nsis"]
+      "target": [
+        "nsis"
+      ]
     },
     "nsis": {
       "oneClick": false,
@@ -55,12 +57,17 @@
       "icon": "icons/icon-512.png",
       "category": "Education",
       "maintainer": "99Labs <kwahkublessco@gmail.com>",
-      "target": ["AppImage", "deb"]
+      "target": [
+        "AppImage",
+        "deb"
+      ]
     },
     "mac": {
       "icon": "icons/icon.icns",
       "category": "public.app-category.education",
-      "target": ["dmg"]
+      "target": [
+        "dmg"
+      ]
     }
   }
 }
